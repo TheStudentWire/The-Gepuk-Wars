@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Gepuk Wars — Ayam Gepuk Tok Mat &amp; Seksyen 7 Economics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =================================================================
+       DESIGN TOKENS — Editorial Neubrutalism (Cream, Ink & Crimson)
+       ================================================================= */
+    :root {
+      --bg: #FDF9F0;
+      --card: #FFFFFF;
+      --ink: #1A1A1A;
+      --ink-soft: #4B5563;
+      --crimson: #B91C1C;
+      --crimson-dark: #991B1B;
+      --crimson-light: #FEE2E2;
+      --gold: #D97706;
+      --gold-light: #FEF3C7;
+      --green: #15803D;
+      --green-light: #DCFCE7;
+      --blue: #1D4ED8;
+      --blue-light: #DBEAFE;
+      --border: 2.5px solid #1A1A1A;
+      --shadow: 4px 4px 0 #1A1A1A;
+      --shadow-sm: 2px 2px 0 #1A1A1A;
+      --shadow-lg: 6px 6px 0 #1A1A1A;
+      --font-serif: 'Fraunces', Georgia, Cambria, serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .font-serif { font-family: var(--font-serif); }
+    .font-mono { font-family: var(--font-mono); }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =================================================================
+       STICKY HEADER & DIRECT BUTTON NAVIGATION
+       ================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(253, 249, 240, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 19px;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--crimson);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--card);
+      border: var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-btn {
+      border: 2px solid transparent;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 7px 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: all 0.14s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    .nav-btn.active {
+      background: var(--crimson);
+      color: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* =================================================================
+       MAIN LAYOUT — Generous Spacing Below Header & Above Footer
+       ================================================================= */
+    main {
+      padding-top: 52px;
+      padding-bottom: 96px;
+      min-height: calc(100vh - 180px);
+    }
+
+    .page-view {
+      display: none;
+      padding-top: 12px;
+      padding-bottom: 24px;
+      margin-top: 0;
+    }
+
+    .page-view.active {
+      display: block;
+      animation: fadeUp 0.24s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Shared Editorial Cards & Buttons */
+    .editorial-card {
+      background: var(--card);
+      border: var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      padding: clamp(24px, 4vw, 40px);
+    }
+
+    .sub-card {
+      background: var(--card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      background: var(--crimson-light);
+      border: 1.5px solid var(--crimson);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+
+    .page-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4.2vw, 44px);
+      font-weight: 900;
+      line-height: 1.08;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .page-lead {
+      font-size: clamp(15px, 1.8vw, 17px);
+      color: var(--ink-soft);
+      max-width: 760px;
+      margin: 0 0 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: var(--border);
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-crimson { background: var(--crimson); color: #FFFFFF; }
+    .btn-crimson:hover { background: var(--crimson-dark); }
+    .btn-ink { background: var(--ink); color: #FFFFFF; }
+    .btn-ink:hover { background: #2D2D2D; }
+    .btn-outline { background: var(--card); color: var(--ink); }
+    .btn-outline:hover { background: var(--gold-light); }
+
+    /* =================================================================
+       PAGE 1: HOME / FEATURE ARTICLE & NEWS PACKAGE
+       ================================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 28px 0 36px;
+    }
+
+    .kpi-box {
+      background: var(--card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+    }
+
+    .kpi-box.dark { background: var(--ink); color: #FFFFFF; }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: clamp(20px, 2.4vw, 26px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .kpi-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.78;
+    }
+
+    .article-layout {
+      display: grid;
+      grid-template-columns: 7fr 4fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 36px;
+    }
+
+    .article-body p {
+      font-size: 15.5px;
+      color: #27272A;
+      margin: 0 0 18px;
+    }
+
+    .article-body h2 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 900;
+      margin: 28px 0 10px;
+      line-height: 1.2;
+    }
+
+    .pull-quote {
+      border-left: 6px solid var(--crimson);
+      background: var(--bg);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .video-placeholder {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #111827;
+      border: var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .play-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--crimson);
+      border: 3px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .teaser-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .teaser-card {
+      background: var(--card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .teaser-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    /* =================================================================
+       PAGE 2: 30 DAYS IN SEKSYEN 7 SIMULATION
+       ================================================================= */
+    .dashboard-bar {
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .dashboard-bar.visible {
+      display: grid;
+      animation: fadeUp 0.25s ease-out;
+    }
+
+    .metric-card {
+      background: var(--card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .metric-card.dark { background: var(--ink); color: #FFFFFF; }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      opacity: 0.72;
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .metric-value.gold { color: #FBBF24; }
+    .metric-value.crimson { color: var(--crimson); }
+    .metric-value.green { color: var(--green); }
+
+    .survival-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: #E5E7EB;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .survival-fill {
+      height: 100%;
+      width: 55%;
+      background: var(--green);
+      transition: width 0.35s ease, background 0.3s ease;
+    }
+
+    .sim-screen { display: none; }
+    .sim-screen.active { display: block; animation: fadeUp 0.25s ease-out; }
+
+    .premise-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .premise-box {
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .premise-box .p-val {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--crimson);
+      margin-bottom: 2px;
+    }
+
+    .premise-box .p-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .choice-card {
+      background: var(--bg);
+      color: var(--ink);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 16px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.12s ease, opacity 0.2s ease;
+    }
+
+    .choice-card:hover:not(:disabled) {
+      background: #FFFBEB;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .choice-card:disabled { cursor: default; opacity: 0.48; transform: none; }
+    .choice-card.chosen {
+      opacity: 1 !important;
+      background: var(--gold-light);
+      border-color: var(--crimson);
+      box-shadow: 4px 4px 0 var(--crimson);
+    }
+
+    .choice-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--crimson);
+      letter-spacing: 0.06em;
+    }
+
+    .choice-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 2px 0;
+    }
+
+    .choice-hint { font-size: 13px; color: var(--ink-soft); margin: 0; }
+
+    .reality-panel {
+      display: none;
+      margin-top: 24px;
+      background: #FFFDF5;
+      border: 2.5px solid var(--ink);
+      border-left: 8px solid var(--crimson);
+      border-radius: var(--radius);
+      padding: 20px;
+      animation: fadeUp 0.24s ease-out;
+    }
+
+    .reality-panel.open { display: block; }
+
+    .delta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .delta-chip {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink);
+      background: var(--card);
+    }
+    .delta-chip.pos { background: var(--green-light); color: var(--green); }
+    .delta-chip.neg { background: var(--crimson-light); color: var(--crimson); }
+    .delta-chip.neu { background: #F3F4F6; color: var(--ink-soft); }
+
+    .spark-card {
+      background: var(--card);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 20px;
+      margin-top: 20px;
+    }
+
+    .spark-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 76px;
+      padding-top: 8px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .spark-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .spark-bar {
+      width: 100%;
+      max-width: 52px;
+      background: var(--green);
+      border: 2px solid var(--ink);
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      min-height: 6px;
+      transition: height 0.35s ease;
+    }
+    .spark-bar.warn { background: var(--gold); }
+    .spark-bar.danger { background: var(--crimson); }
+
+    .spark-labels {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .spark-lbl {
+      flex: 1;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .archetype-banner {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    /* =================================================================
+       PAGE 3: UNIT ECONOMICS CALCULATOR
+       ================================================================= */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+    }
+
+    .ing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .ing-card {
+      background: var(--card);
+      border: var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.12s ease;
+    }
+
+    .ing-card.selected {
+      background: var(--gold-light);
+      border-color: var(--crimson);
+      box-shadow: 3px 3px 0 var(--crimson);
+    }
+
+    .receipt-box {
+      background: var(--bg);
+      border: 2px dashed var(--ink);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      margin: 14px 0;
+    }
+
+    .r-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+
+    .stacked-bar {
+      display: flex;
+      width: 100%;
+      height: 22px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+
+    /* =================================================================
+       PAGE 4: MARKET MAP & COMPETITORS
+       ================================================================= */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      color: #FDE68A;
+    }
+
+    .comp-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .comp-table th, .comp-table td {
+      border: 2px solid var(--ink);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .comp-table th {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* =================================================================
+       FOOTER — Clearly Separated Below All Cards & Shadows
+       ================================================================= */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      clear: both;
+      margin-top: 3rem;
+      background: var(--ink);
+      color: #D1D5DB;
+      border-top: 4px solid var(--crimson);
+      padding: 28px 0;
+      font-size: 12.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .article-layout { grid-template-columns: 1fr; }
+      .teaser-grid { grid-template-columns: 1fr; }
+      .calc-grid { grid-template-columns: 1fr; }
+      .premise-grid { grid-template-columns: repeat(2, 1fr); }
+      .dashboard-bar { grid-template-columns: repeat(2, 1fr); }
+      .choices-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .ing-grid { grid-template-columns: 1fr; }
+      .premise-grid { grid-template-columns: 1fr; }
+      .nav-bar { border-radius: 12px; width: 100%; justify-content: center; }
+      .nav-btn { font-size: 10px; padding: 6px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =================================================================
+       STICKY HEADER & NAVIGATION
+       ================================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" onclick="showPage('home')">
+        <div class="brand-mark">G</div>
+        <div>
+          <div class="brand-title">The Gepuk Wars</div>
+          <div class="brand-sub">BER • Seksyen 7 Shah Alam</div>
+        </div>
+      </button>
+
+      <nav class="nav-bar" aria-label="Main Navigation">
+        <button type="button" class="nav-btn active" data-page="home" onclick="showPage('home')">Article &amp; Video</button>
+        <button type="button" class="nav-btn" data-page="game" onclick="showPage('game')">30-Day Owner Sim</button>
+        <button type="button" class="nav-btn" data-page="calculator" onclick="showPage('calculator')">Unit Economics</button>
+        <button type="button" class="nav-btn" data-page="market" onclick="showPage('market')">Market Map</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- =================================================================
+         PAGE 1: FEATURE ARTICLE & NEWS PACKAGE
+         ================================================================= -->
+    <section id="page-home" class="page-view active">
+      <div class="page-kicker">Business &amp; Economic Reporting • Special Interactive Feature</div>
+      <h1 class="page-title">The Gepuk Wars: Inside Ayam Gepuk Tok Mat &amp; Seksyen 7’s Fiery Market Boom</h1>
+      <p class="page-lead">
+        Walk down Pusat Komersial Seksyen 7 during lunch hour and you will pass more than seven ayam gepuk shops within a few blocks. How did a pounded fried chicken dish become Shah Alam’s fiercest student-town battlefield—and how do fast-scaling brands like <strong>Ayam Gepuk Tok Mat</strong> protect their margins behind the queues?
+      </p>
+
+      <!-- KPI STRIP -->
+      <div class="kpi-grid">
+        <div class="kpi-box dark">
+          <div class="kpi-val" style="color:#FBBF24;">45 Branches</div>
+          <div class="kpi-lbl">Tok Mat growth across 5 states since 2024</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" style="color:var(--crimson);">4.5★</div>
+          <div class="kpi-lbl">Across 17,700+ customer reviews</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">RM12.90–15.90</div>
+          <div class="kpi-lbl">Typical Seksyen 7 walk-in set range</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val" style="color:var(--green);">7+ Rivals</div>
+          <div class="kpi-lbl">Clustered around Pusat Komersial</div>
+        </div>
+      </div>
+
+      <!-- TWO-COLUMN: FEATURE ARTICLE + NEWS PACKAGE VIDEO -->
+      <div class="article-layout">
+        <!-- FEATURE ARTICLE -->
+        <article class="editorial-card article-body">
+          <span class="kicker">Feature Article • By the BER Reporting Team</span>
+          <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--ink-soft);margin-bottom:20px;border-bottom:1.5px solid #E5E7EB;padding-bottom:10px;">
+            SHAH ALAM, SELANGOR • ESTIMATED READ: 4 MIN
+          </div>
+
+          <p>
+            At 12:30 PM on a weekday in Seksyen 7, the smell of garlic, toasted cashews, and freshly pounded <em>cili padi</em> drifts across the row of shoplots opposite UiTM Shah Alam. Students in lanyards queue shoulder-to-shoulder with delivery riders holding thermal bags. What used to be a niche Indonesian street-food import has turned into one of Malaysia’s most aggressively contested quick-service dining segments.
+          </p>
+
+          <p>
+            Leading the charge is <strong>Ayam Gepuk Tok Mat</strong>. Launched with a punchy identity built around its signature tagline—<em>#XpodehXghaso</em>—the brand scaled rapidly through a joint-venture (<em>usahasama</em>) model, keeping branding, recipes, and central supply discipline unified while pooling capital across partners.
+          </p>
+
+          <div class="pull-quote">
+            “In a saturated block like Seksyen 7, viral queues are easy to rent for a week—what separates survivors from casualties is unit economics.”
+          </div>
+
+          <h2>Why Everything Clustered in Seksyen 7</h2>
+          <p>
+            Economists call it <strong>agglomeration</strong>: competing businesses cluster in the same neighborhood because shared demand lowers everyone’s customer-acquisition cost. UiTM students, i-City office workers, and nearby residential families create predictable lunch and dinner peaks—making Seksyen 7 the ideal proving ground for fast-turnaround ayam gepuk menus.
+          </p>
+
+          <p>
+            Yet the same density triggers fierce margin compression. Walk-in diners anchor on affordable entry prices around RM10.90 to RM12.90, while delivery apps take roughly 25% to 30% in commission. Behind the counter, raw chicken and chili prices swing sharply, part-timer turnover is constant, and semester breaks cut daytime foot traffic overnight.
+          </p>
+
+          <h2>Replace or Edit With Your Final Reporting Copy</h2>
+          <p>
+            <em>[Reporter Note: Insert your direct interview quotes from Ayam Gepuk Tok Mat management, local shop owners, and UiTM student diners here to finalize the written feature.]</em>
+          </p>
+        </article>
+
+        <!-- NEWS PACKAGE / MULTIMEDIA SIDEBAR -->
+        <aside style="display:flex;flex-direction:column;gap:20px;">
+          <div class="sub-card">
+            <span class="kicker" style="margin-bottom:10px;">Broadcast • News Package</span>
+            <h3 class="font-serif" style="font-size:21px;font-weight:900;margin:0 0 12px;line-height:1.15;">
+              Watch: Inside the Seksyen 7 Ayam Gepuk Boom
+            </h3>
+
+            <!-- Replace this container with your <iframe> embed when your YouTube/Drive video is ready -->
+            <div class="video-placeholder">
+              <div class="play-circle">▶</div>
+              <div class="font-mono" style="font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#FDE68A;">News Package Video Slot</div>
+              <div style="font-size:12px;color:#D1D5DB;margin-top:4px;">Embed your YouTube or broadcast package iframe here</div>
+            </div>
+
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);display:flex;justify-content:space-between;margin-bottom:10px;">
+              <span>RUNTIME: 02:45</span>
+              <span>BER MULTIMEDIA DESK</span>
+            </div>
+            <p style="font-size:13.5px;color:var(--ink-soft);margin:0;">
+              A field report from Pusat Komersial Seksyen 7 featuring lunch-rush footage, diner vox pops, and a breakdown of how delivery markups and chili inflation reshape every RM15 plate.
+            </p>
+          </div>
+
+          <div class="sub-card" style="background:var(--gold-light);">
+            <div class="font-mono" style="font-size:10px;font-weight:800;text-transform:uppercase;color:#92400E;margin-bottom:6px;">Key Takeaway Box</div>
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--ink);display:flex;flex-direction:column;gap:8px;">
+              <li><strong>Dual Pricing:</strong> Delivery menus sit ~25–30% above walk-in prices to protect margins.</li>
+              <li><strong>Add-On Engines:</strong> Drinks, <em>kobis goreng</em>, and <em>tempe</em> quietly subsidize the chicken.</li>
+              <li><strong>Low-SKU Prep:</strong> Fewer core ingredients keep waste low and ticket speed high.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <!-- TEASER CARDS TO INTERACTIVE PAGES -->
+      <div class="teaser-grid">
+        <button type="button" class="teaser-card" onclick="showPage('game')">
+          <div>
+            <div class="page-kicker">Interactive • Page 02</div>
+            <div class="font-serif" style="font-size:21px;font-weight:900;margin-bottom:6px;">30 Days in Seksyen 7</div>
+            <p style="font-size:13.5px;color:var(--ink-soft);margin:0;">Step into the owner’s shoes across 12 real operational shocks—from chili hikes to UiTM semester breaks.</p>
+          </div>
+          <span class="font-mono" style="font-size:12px;font-weight:800;color:var(--crimson);">Play Owner Sim →</span>
+        </button>
+
+        <button type="button" class="teaser-card" onclick="showPage('calculator')">
+          <div>
+            <div class="page-kicker">Interactive • Page 03</div>
+            <div class="font-serif" style="font-size:21px;font-weight:900;margin-bottom:6px;">Unit Economics Calculator</div>
+            <p style="font-size:13.5px;color:var(--ink-soft);margin:0;">Build your own ayam gepuk plate and toggle Dine-In vs. Delivery to see where every ringgit goes.</p>
+          </div>
+          <span class="font-mono" style="font-size:12px;font-weight:800;color:var(--crimson);">Break the Margin →</span>
+        </button>
+
+        <button type="button" class="teaser-card" onclick="showPage('market')">
+          <div>
+            <div class="page-kicker">Interactive • Page 04</div>
+            <div class="font-serif" style="font-size:21px;font-weight:900;margin-bottom:6px;">Seksyen 7 Market Map</div>
+            <p style="font-size:13.5px;color:var(--ink-soft);margin:0;">Compare Ayam Gepuk Tok Mat side-by-side against Pak Raden, Top Global, Super Ngetopp, and more.</p>
+          </div>
+          <span class="font-mono" style="font-size:12px;font-weight:800;color:var(--crimson);">Explore Competitors →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PAGE 2: 30 DAYS IN SEKSYEN 7 (REAL OWNER SIMULATION)
+         ================================================================= -->
+    <section id="page-game" class="page-view">
+      <div class="page-kicker">Page 02 • Realistic Business Simulation</div>
+
+      <!-- TOP 4-METRIC LIVE DASHBOARD BAR -->
+      <div id="dashboard-bar" class="dashboard-bar" aria-label="Live business metrics">
+        <div class="metric-card dark">
+          <div class="metric-label">Cash Buffer</div>
+          <div id="metric-cash" class="metric-value gold">RM12,000</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Margin / Plate</div>
+          <div id="metric-margin" class="metric-value green">24%</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Google Rating</div>
+          <div id="metric-rating" class="metric-value">4.3<span style="color:var(--gold);">★</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Brand Survival</div>
+          <div id="metric-survival" class="metric-value">55%</div>
+          <div class="survival-track">
+            <div id="survival-fill" class="survival-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTRO SCREEN -->
+      <div id="sim-intro" class="sim-screen active">
+        <div class="editorial-card">
+          <span class="kicker">Interactive Feature • 12 Decisions</span>
+          <h1 class="page-title">Can you survive 30 days running an ayam gepuk shoplot in Seksyen 7?</h1>
+          <p class="page-lead">
+            Behind the packed student queues and viral sambal reels, every decision balances razor-thin food margins against fixed rent, chili inflation, part-timer churn, and 30% delivery app commissions.
+          </p>
+
+          <div class="premise-grid">
+            <div class="premise-box">
+              <div class="p-val">RM12,000</div>
+              <div class="p-lbl">Starting Cash Buffer</div>
+            </div>
+            <div class="premise-box">
+              <div class="p-val">RM6,800/mo</div>
+              <div class="p-lbl">Rent, Utilities &amp; Base Staff</div>
+            </div>
+            <div class="premise-box">
+              <div class="p-val">~30% Fee</div>
+              <div class="p-lbl">Delivery App Commission</div>
+            </div>
+            <div class="premise-box">
+              <div class="p-val">12 Decisions</div>
+              <div class="p-lbl">Real Seksyen 7 Shocks</div>
+            </div>
+          </div>
+
+          <button id="start-sim-btn" type="button" class="btn btn-crimson">
+            Open Shop (Day 1) →
+          </button>
+        </div>
+      </div>
+
+      <!-- DECISION SCREEN -->
+      <div id="sim-decision" class="sim-screen">
+        <div class="editorial-card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+            <span id="sc-day-badge" style="font-family:var(--font-mono);font-size:11px;font-weight:800;text-transform:uppercase;background:var(--gold-light);color:#92400E;border:2px solid var(--ink);border-radius:999px;padding:4px 12px;">Day 1 of 30</span>
+            <span id="sc-step" style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--ink-soft);">Decision 1 of 12</span>
+          </div>
+          <h2 id="sc-title" class="font-serif" style="font-size:clamp(22px,3vw,30px);font-weight:900;margin:0 0 10px;line-height:1.15;">Scenario Title</h2>
+          <p id="sc-desc" style="font-size:15.5px;color:var(--ink-soft);margin:0 0 22px;max-width:760px;">Scenario description.</p>
+
+          <div id="choices-grid" class="choices-grid"></div>
+
+          <div id="reality-panel" class="reality-panel" role="status">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+              <span style="font-family:var(--font-mono);font-size:11px;font-weight:800;text-transform:uppercase;color:var(--crimson);">Reality Check • Reporter's Note</span>
+              <span id="reality-choice-label" style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--ink-soft);"></span>
+            </div>
+            <div id="delta-row" class="delta-row"></div>
+            <p id="reporter-note" style="font-size:14.5px;color:var(--ink);margin:0 0 18px;"></p>
+            <button id="next-day-btn" type="button" class="btn btn-ink">Next Day →</button>
+          </div>
+        </div>
+
+        <div class="spark-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span style="font-family:var(--font-mono);font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ink-soft);">Cash Buffer History (RM)</span>
+            <span id="spark-latest" style="font-family:var(--font-mono);font-size:11px;font-weight:800;color:var(--green);">Start: RM12,000</span>
+          </div>
+          <div id="spark-bars" class="spark-bars"></div>
+          <div id="spark-labels" class="spark-labels"></div>
+        </div>
+      </div>
+
+      <!-- ENDING SCORECARD SCREEN -->
+      <div id="sim-ending" class="sim-screen">
+        <div class="editorial-card">
+          <div class="archetype-banner">
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:800;color:#FBBF24;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">30-Day Owner Verdict</div>
+            <h2 id="end-archetype" class="font-serif" style="font-size:clamp(26px,4vw,38px);font-weight:900;margin:0 0 8px;">The Margin Survivor</h2>
+            <p id="end-archetype-sub" style="font-size:15px;color:#E5E7EB;max-width:620px;margin:0 auto;"></p>
+          </div>
+
+          <div class="kpi-grid" style="margin:0 0 22px;">
+            <div class="metric-card dark">
+              <div class="metric-label">Final Cash Buffer</div>
+              <div id="end-cash" class="metric-value gold">RM0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Final Margin / Plate</div>
+              <div id="end-margin" class="metric-value green">0%</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Final Google Rating</div>
+              <div id="end-rating" class="metric-value">0.0★</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Brand Survival</div>
+              <div id="end-survival" class="metric-value">0%</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--crimson-light);border:2px solid var(--crimson);border-radius:10px;padding:14px 18px;font-family:var(--font-mono);font-size:13px;font-weight:800;color:var(--crimson-dark);margin-bottom:22px;">
+            <span>Fixed Monthly Rent, Utilities &amp; Base Staff Deducted (Seksyen 7)</span>
+            <span>-RM6,800</span>
+          </div>
+
+          <!-- ROTATING FACTS BOX -->
+          <div style="background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:20px;margin-bottom:24px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <h3 id="end-fact-title" class="font-serif" style="font-size:20px;margin:0;">Fact</h3>
+              <span id="end-fact-counter" style="font-family:var(--font-mono);font-size:10.5px;font-weight:800;color:var(--crimson);background:var(--crimson-light);border:1.5px solid var(--crimson);border-radius:999px;padding:3px 10px;">Fact 1 of 6</span>
+            </div>
+            <p id="end-fact-body" style="font-size:14.5px;color:var(--ink-soft);margin:0;"></p>
+            <div style="margin-top:12px;">
+              <button id="next-fact-btn" type="button" class="btn btn-ink" style="padding:7px 14px;font-size:12px;box-shadow:var(--shadow-sm);">
+                Next Fact →
+              </button>
+            </div>
+          </div>
+
+          <button id="play-again-btn" type="button" class="btn btn-crimson">↺ Play Again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PAGE 3: UNIT ECONOMICS CALCULATOR
+         ================================================================= -->
+    <section id="page-calculator" class="page-view">
+      <div class="page-kicker">Page 03 • Unit Economics</div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;">
+        <div>
+          <h1 class="page-title" style="margin-bottom:6px;">Build Your Plate &amp; Break the Margin</h1>
+          <p class="page-lead" style="margin-bottom:0;">Toggle between walk-in dine-in pricing and delivery app pricing (~30% platform commission) to see why add-ons and drinks carry the profit.</p>
+        </div>
+        <div style="display:flex;border:var(--border);border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm);background:var(--card);">
+          <button id="btn-dine" type="button" class="nav-btn active" style="border-radius:0;padding:10px 18px;" onclick="setCalcMode('dine')">Dine-In</button>
+          <button id="btn-deliv" type="button" class="nav-btn" style="border-radius:0;padding:10px 18px;" onclick="setCalcMode('deliv')">Delivery App (-30%)</button>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="sub-card">
+          <div class="font-mono" style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px;">Click Items to Add / Remove</div>
+          <div id="ing-grid" class="ing-grid"></div>
+        </div>
+
+        <div class="sub-card">
+          <div class="font-mono" style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--crimson);">Live Margin Breakdown</div>
+          <div id="calc-price" class="font-serif" style="font-size:36px;font-weight:900;margin:2px 0 8px;">RM12.90</div>
+
+          <div class="stacked-bar">
+            <div id="bar-cogs" style="background:#D97706;width:40%;"></div>
+            <div id="bar-overhead" style="background:#4B5563;width:20%;"></div>
+            <div id="bar-comm" style="background:#B91C1C;width:0%;"></div>
+            <div id="bar-net" style="background:#15803D;width:40%;"></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;font-family:var(--font-mono);font-size:10px;font-weight:700;margin-bottom:12px;">
+            <span><span style="color:#D97706;">■</span> COGS</span>
+            <span><span style="color:#4B5563;">■</span> Overhead</span>
+            <span><span style="color:#B91C1C;">■</span> App Fee</span>
+            <span><span style="color:#15803D;">■</span> Net Profit</span>
+          </div>
+
+          <div id="calc-receipt" class="receipt-box"></div>
+          <p id="calc-takeaway" style="font-size:13px;color:var(--ink-soft);margin:0;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PAGE 4: SEKSYEN 7 MARKET MAP & COMPETITORS
+         ================================================================= -->
+    <section id="page-market" class="page-view">
+      <div class="page-kicker">Page 04 • Market Saturation</div>
+      <h1 class="page-title">Seksyen 7 Competitor Snapshot</h1>
+      <p class="page-lead">
+        Filter the ayam gepuk players operating around Pusat Komersial Seksyen 7 to compare their price positioning, spice identity, and primary customer hook.
+      </p>
+
+      <div class="filter-row">
+        <button type="button" class="filter-pill active" data-filter="all" onclick="filterComps('all')">All Players</button>
+        <button type="button" class="filter-pill" data-filter="value" onclick="filterComps('value')">Budget / Value</button>
+        <button type="button" class="filter-pill" data-filter="brand" onclick="filterComps('brand')">Strong Branding</button>
+        <button type="button" class="filter-pill" data-filter="portion" onclick="filterComps('portion')">Big Portion</button>
+      </div>
+
+      <div class="sub-card">
+        <div class="comp-table-wrap">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>Brand</th>
+                <th>Walk-In Set Range</th>
+                <th>Positioning / Hook</th>
+                <th>Target Crowd</th>
+              </tr>
+            </thead>
+            <tbody id="comp-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================
+       FOOTER
+       ================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#FDE68A;font-family:var(--font-mono);text-transform:uppercase;">The Gepuk Wars • Business &amp; Economic Reporting</strong><br />
+        Student journalism interactive feature on Ayam Gepuk Tok Mat &amp; Seksyen 7 Shah Alam. Illustrative economics modeled for educational reporting.
+      </div>
+      <div style="font-family:var(--font-mono);opacity:0.75;">Single-File Interactive Feature</div>
+    </div>
+  </footer>
+
+  <script>
+    // =================================================================
+    // DIRECT PAGE NAVIGATION
+    // =================================================================
+    function showPage(pageId) {
+      var pages = document.querySelectorAll('.page-view');
+      for (var i = 0; i < pages.length; i++) {
+        pages[i].classList.remove('active');
+      }
+      var target = document.getElementById('page-' + pageId);
+      if (target) { target.classList.add('active'); }
+
+      var navBtns = document.querySelectorAll('.nav-btn[data-page]');
+      for (var j = 0; j < navBtns.length; j++) {
+        navBtns[j].classList.toggle('active', navBtns[j].getAttribute('data-page') === pageId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =================================================================
+    // PAGE 2: 30 DAYS IN SEKSYEN 7 SIMULATION
+    // =================================================================
+    var FIXED_RENT = 6800;
+
+    var SCENARIOS = [
+      {
+        day: 1, title: 'Opening Pricing Strategy',
+        desc: 'Your signage is up in Pusat Komersial Seksyen 7. Before unlocking the shutters for your first UiTM lunch crowd, you must lock in the dine-in price for Set A (chicken, rice, sambal, ulam).',
+        choices: [
+          { tag: 'Option A', title: 'RM10.90 Loss-Leader', hint: 'Undercut nearby rivals to pack tables on Day 1.', cashDelta: -1600, marginDelta: -9, ratingDelta: 0.2, survivalDelta: -8, note: 'A RM10.90 headline price fills seats fast in a student town, but leaves almost zero cushion once chicken, cooking oil, and gas are paid.' },
+          { tag: 'Option B', title: 'RM12.90 Sweet Spot', hint: 'Match the proven local benchmark without starving margins.', cashDelta: 400, marginDelta: 1, ratingDelta: -0.1, survivalDelta: 5, note: 'RM12.90 sits squarely in the Seksyen 7 comfort zone—affordable enough for students while preserving healthy dine-in unit economics.' },
+          { tag: 'Option C', title: 'RM15.50 Premium Positioning', hint: 'Charge more for a cleaner dining feel and larger vibe.', cashDelta: -500, marginDelta: 5, ratingDelta: -0.3, survivalDelta: -4, note: 'Higher prices protect margin per plate, but price-sensitive UiTM students quickly compare you against cheaper sets three doors down.' }
+        ]
+      },
+      {
+        day: 4, title: 'Cili Padi & Chicken Spike',
+        desc: 'Your supplier calls at 6:30 AM: wholesale cili padi and dressed chicken prices jumped roughly 30% this week.',
+        choices: [
+          { tag: 'Option A', title: 'Shrink Sambal Portion', hint: 'Keep menu prices unchanged by reducing chili per plate.', cashDelta: 200, marginDelta: 2, ratingDelta: -0.6, survivalDelta: -10, note: 'Cutting sambal quietly protects short-term cash, but ayam gepuk regulars notice immediately and call it out online.' },
+          { tag: 'Option B', title: 'Raise Price by RM1.50', hint: 'Pass the cost surge directly to dine-in customers.', cashDelta: 150, marginDelta: 3, ratingDelta: -0.2, survivalDelta: 2, note: 'Transparent price adjustments keep your unit economics intact, even if a few budget diners pause.' },
+          { tag: 'Option C', title: 'Absorb the Loss', hint: 'Keep full portions and original prices to protect loyalty.', cashDelta: -2100, marginDelta: -7, ratingDelta: 0.2, survivalDelta: 3, note: 'Students appreciate consistent value, but absorbing a 30% raw-ingredient spike burns through working capital dangerously fast.' }
+        ]
+      },
+      {
+        day: 6, title: '1-Star Viral Review Hits TikTok',
+        desc: 'A student posts a 15-second clip complaining about a dry chicken piece and a 25-minute wait during peak lunch. It already has 18,000 views.',
+        choices: [
+          { tag: 'Option A', title: 'Public Apology + Free Meal', hint: 'Own the mistake publicly and invite them back.', cashDelta: -650, marginDelta: -1, ratingDelta: 0.3, survivalDelta: 5, note: 'Fast, humble recovery often flips a PR crisis into goodwill in tight campus communities.' },
+          { tag: 'Option B', title: 'Argue in the Comments', hint: 'Defend your staff publicly and blame the peak crowd.', cashDelta: -400, marginDelta: 0, ratingDelta: -0.7, survivalDelta: -12, note: 'Going defensive online almost always backfires—the algorithm feeds drama.' },
+          { tag: 'Option C', title: 'Ignore It & Stay Quiet', hint: 'Let the video fade while tightening kitchen SOPs.', cashDelta: 0, marginDelta: 0, ratingDelta: -0.3, survivalDelta: -4, note: 'Staying silent avoids escalating the comment section, though unanswered complaints linger in Google reviews.' }
+        ]
+      },
+      {
+        day: 8, title: 'The Delivery App Trap',
+        desc: 'Orders from foodpanda and GrabFood are growing fast. The catch: platforms take roughly a 30% commission on every app order.',
+        choices: [
+          { tag: 'Option A', title: 'Mark Up App Prices to RM17.50', hint: 'Shift the platform commission onto delivery customers.', cashDelta: 650, marginDelta: 2, ratingDelta: -0.2, survivalDelta: 5, note: 'Almost every surviving Seksyen 7 brand uses dual pricing—walk-in menus stay lower while delivery menus sit ~25–30% higher.' },
+          { tag: 'Option B', title: 'Eat the Fee for Volume', hint: 'Keep app prices identical to dine-in to chase orders.', cashDelta: -2200, marginDelta: -10, ratingDelta: 0.2, survivalDelta: -9, note: 'High sales volume with negative net margin is a classic F&B trap.' },
+          { tag: 'Option C', title: 'Pause Delivery at Lunch Rush', hint: 'Focus strictly on full-margin walk-in tables from 12–2 PM.', cashDelta: -300, marginDelta: 3, ratingDelta: -0.1, survivalDelta: 1, note: 'Pausing delivery during peak hours keeps your kitchen fast and dine-in margins intact.' }
+        ]
+      },
+      {
+        day: 12, title: 'Rival Opens 3 Doors Down',
+        desc: 'A brand-new ayam gepuk shop just opened three doors away with neon signage, RM10.90 opening promos, and free-refill iced drinks.',
+        choices: [
+          { tag: 'Option A', title: 'Start a Price War', hint: 'Drop your prices to match their RM10.90 promo.', cashDelta: -2800, marginDelta: -9, ratingDelta: 0.1, survivalDelta: -12, note: 'Matching a promo price war in a hyper-saturated block drains both shops equally.' },
+          { tag: 'Option B', title: 'Spend RM2,000 on TikToker', hint: 'Buy quick student buzz to steal back attention online.', cashDelta: -1800, marginDelta: -1, ratingDelta: 0.3, survivalDelta: 5, note: 'Short-form food reviews move UiTM crowds quickly, though the spike often fades within a week.' },
+          { tag: 'Option C', title: 'Double Down on Sambal', hint: 'Focus on fresh kuah gajus and crispness instead of discounts.', cashDelta: 450, marginDelta: 1, ratingDelta: 0.2, survivalDelta: 6, note: 'In crowded food hubs, differentiation beats discounting.' }
+        ]
+      },
+      {
+        day: 14, title: 'MBSA Hygiene & Grease-Trap Audit',
+        desc: 'City council inspectors walk in for a routine check on food handling, typhoid certificates, and your clogged grease trap.',
+        choices: [
+          { tag: 'Option A', title: 'Full Deep-Clean & Fix', hint: 'Pay certified contractors today to pass cleanly.', cashDelta: -1100, marginDelta: 0, ratingDelta: 0.2, survivalDelta: 5, note: 'Regulatory compliance is an unglamorous fixed cost of running F&B in Shah Alam.' },
+          { tag: 'Option B', title: 'Close Half-Day & DIY Clean', hint: 'Halt lunch sales and scrub yourself.', cashDelta: -850, marginDelta: 0, ratingDelta: -0.2, survivalDelta: 0, note: 'Closing during a busy shift saves the contractor invoice, but lost peak-hour sales cost nearly as much.' },
+          { tag: 'Option C', title: 'Patch It & Stall Renewal', hint: 'Delay proper repairs and gamble on timing.', cashDelta: -150, marginDelta: 0, ratingDelta: -0.3, survivalDelta: -9, note: 'Deferring maintenance risks a surprise compound fine or temporary closure notice.' }
+        ]
+      },
+      {
+        day: 16, title: 'Main Tukang Gepuk Quits',
+        desc: 'It is Friday at 11:30 AM and your main kitchen lead quits without notice right before the lunch queue forms.',
+        choices: [
+          { tag: 'Option A', title: 'Work the Station Yourself', hint: 'Step into the kitchen and save wages through hustle.', cashDelta: 500, marginDelta: 1, ratingDelta: -0.2, survivalDelta: -6, note: 'Owner-operators save payroll by working 14-hour shifts, but it introduces severe burnout.' },
+          { tag: 'Option B', title: 'Hire Experienced Replacement', hint: 'Pay a higher wage to protect speed and quality.', cashDelta: -1800, marginDelta: -3, ratingDelta: 0.2, survivalDelta: 6, note: 'Paying up for reliable kitchen talent hurts cash today but prevents Friday lunch-rush delays.' },
+          { tag: 'Option C', title: 'Train a New Part-Timer', hint: 'Keep labor cheap while accepting a slower shift.', cashDelta: -600, marginDelta: 0, ratingDelta: -0.5, survivalDelta: -8, note: 'High turnover is one of the hidden taxes of running F&B near campuses.' }
+        ]
+      },
+      {
+        day: 18, title: 'Chiller Compressor Breaks Down',
+        desc: 'Your main stainless-steel chiller stops cooling mid-afternoon with 40kg of marinated chicken and fresh sambal inside.',
+        choices: [
+          { tag: 'Option A', title: 'Same-Day Certified Repair', hint: 'Pay emergency call-out fees to save your stock.', cashDelta: -1400, marginDelta: 0, ratingDelta: 0.1, survivalDelta: 3, note: 'Emergency maintenance hits cash flow hard, but saves perishable inventory.' },
+          { tag: 'Option B', title: 'Buy Ice Boxes for 3 Days', hint: 'Patch over the weekend while waiting for a cheaper tech.', cashDelta: -750, marginDelta: -1, ratingDelta: -0.3, survivalDelta: -4, note: 'Temporary ice boxes buy time on a tight budget, though uneven temperatures risk spoilage.' },
+          { tag: 'Option C', title: 'Cut Daily Stock in Half', hint: 'Operate with smaller batches and sell out early.', cashDelta: -1100, marginDelta: -2, ratingDelta: -0.4, survivalDelta: -5, note: 'Selling out by 6:30 PM wastes fixed shoplot rent during dinner hours.' }
+        ]
+      },
+      {
+        day: 20, title: 'UiTM Semester Break Hits',
+        desc: 'Exam week ended and hostel blocks emptied overnight. Daytime student foot traffic just dropped by nearly 50%.',
+        choices: [
+          { tag: 'Option A', title: 'Cut Part-Timer Shifts', hint: 'Trim variable labor costs while tables are quiet.', cashDelta: 300, marginDelta: 2, ratingDelta: -0.2, survivalDelta: 2, note: 'Flexing part-time hours during semester breaks is how veteran Seksyen 7 shops survive seasonal troughs.' },
+          { tag: 'Option B', title: 'Push Family Bundle Promos', hint: 'Pivot to Shah Alam residents with 4-pax sets.', cashDelta: 500, marginDelta: -1, ratingDelta: 0.2, survivalDelta: 5, note: 'Family bundles raise average ticket size and tap into nearby residential neighborhoods.' },
+          { tag: 'Option C', title: 'Target i-City Office Lunches', hint: 'Run bulk office delivery sets with free delivery.', cashDelta: -900, marginDelta: -4, ratingDelta: 0.1, survivalDelta: 1, note: 'Chasing office workers bridges midday dips, though runner costs eat into bundle margins.' }
+        ]
+      },
+      {
+        day: 23, title: 'Landlord Floats a Rent Hike',
+        desc: 'Because the street is booming with new ayam gepuk signboards, your landlord asks for an extra RM600/month on renewal.',
+        choices: [
+          { tag: 'Option A', title: 'Negotiate a 2-Year Lock', hint: 'Accept a smaller +RM250 bump for rent stability.', cashDelta: -450, marginDelta: -1, ratingDelta: 0.0, survivalDelta: 4, note: 'Locking predictable occupancy costs is crucial in hot commercial rows.' },
+          { tag: 'Option B', title: 'Sublet Front Kiosk Space', hint: 'Rent your sidewalk corner to a dessert stall.', cashDelta: 700, marginDelta: 1, ratingDelta: 0.1, survivalDelta: 3, note: 'Subletting dead frontage is a classic Malaysian shoplot hack to share overhead.' },
+          { tag: 'Option C', title: 'Move to Side Street', hint: 'Leave Pusat Komersial for cheaper back-row rent.', cashDelta: 200, marginDelta: 2, ratingDelta: -0.3, survivalDelta: -6, note: 'Moving too early often costs more in lost walk-in visibility than the rent you save.' }
+        ]
+      },
+      {
+        day: 25, title: 'Free-Refill & Add-On Push',
+        desc: 'Traffic is stabilizing, so now it is a margin game. Raise average ticket value without hiking Set A’s headline price.',
+        choices: [
+          { tag: 'Option A', title: 'Free-Refill Drink (RM2.80)', hint: 'Low ingredient cost per cup, big afternoon appeal.', cashDelta: 750, marginDelta: 3, ratingDelta: 0.1, survivalDelta: 6, note: 'Beverages are the quiet profit engine of Malaysian F&B.' },
+          { tag: 'Option B', title: 'Push Kobis Goreng & Tempe', hint: 'Train cashiers to upsell crispy sides.', cashDelta: 600, marginDelta: 3, ratingDelta: 0.0, survivalDelta: 4, note: 'Side add-ons boost revenue with minimal extra kitchen time.' },
+          { tag: 'Option C', title: 'Keep Menu Minimal', hint: 'Zero upsells—prioritize speed only.', cashDelta: -400, marginDelta: -1, ratingDelta: 0.0, survivalDelta: -3, note: 'Skipping add-ons makes covering RM6,800/month in fixed overhead noticeably harder.' }
+        ]
+      },
+      {
+        day: 30, title: 'Viral Opportunity vs. Cash Reserve',
+        desc: 'Final stretch of the month. Fixed rent, utilities & base staff (RM6,800) are due at closing.',
+        choices: [
+          { tag: 'Option A', title: 'Event / CSR Sponsorship', hint: 'Spend to build long-term brand authority.', cashDelta: -2200, marginDelta: -1, ratingDelta: 0.3, survivalDelta: 9, note: 'Big brands like Tok Mat build long-term trust through sponsorships and community visibility.' },
+          { tag: 'Option B', title: 'Bulk Supply Contract', hint: 'Lock in next month’s supply cost upfront.', cashDelta: -800, marginDelta: 3, ratingDelta: 0.0, survivalDelta: 6, note: 'Predictable COGS is the backbone of any multi-branch F&B operator.' },
+          { tag: 'Option C', title: 'Pocket Cash & Stay Lean', hint: 'Protect liquidity ahead of next month’s rent.', cashDelta: 450, marginDelta: 0, ratingDelta: -0.1, survivalDelta: 0, note: 'Liquidity keeps the lights on, though you cede mindshare to louder competitors.' }
+        ]
+      }
+    ];
+
+    var END_FACTS = [
+      { title: 'The JV (Usahasama) Expansion Model', body: 'Unlike mom-and-pop shops relying on one owner’s savings, <strong>Ayam Gepuk Tok Mat</strong> scaled to <strong>45 branches across 5 states since 2024</strong> using a joint-venture (<em>usahasama</em>) structure—pooling capital while keeping branding and recipes unified.' },
+      { title: 'The Dine-In vs. Delivery Markup', body: 'Walk-in menus in Seksyen 7 typically sit around <strong>RM12.90–RM15.90</strong>, while delivery listings jump to <strong>RM17–RM21+</strong> on foodpanda and GrabFood to absorb the 25–30% platform commission.' },
+      { title: 'High-Volume, Low-SKU Efficiency', body: 'Fast-scaling ayam gepuk chains sell the same core components: fried chicken, rice, <em>sambal</em>, <em>kobis</em>, and <em>tempe/tauhu</em>—slashing food waste and unlocking bulk pricing.' },
+      { title: 'Brand Recall in a Saturated Row', body: 'With <strong>7+ rivals</strong> in Pusat Komersial Seksyen 7, social proof (<strong>4.5★ across 17,700+ reviews</strong>) and a sticky tagline (<em>#XpodehXghaso</em>) defend pricing power.' },
+      { title: 'Beverages & Add-Ons as Profit Engines', body: 'Upselling <em>kobis goreng</em>, <em>pedal</em>, and free-refill iced drinks quietly subsidizes the main chicken plate when raw costs spike.' },
+      { title: 'Off-Campus Branding & CSR', body: 'Event sponsorships and Ramadan CSR build household-name trust that keeps cash flow alive during <strong>UiTM semester breaks</strong>.' }
+    ];
+
+    var factIndex = 0;
+    var simState = { idx: 0, cash: 12000, margin: 24, rating: 4.3, survival: 55, history: [{ label: 'Start', cash: 12000 }], locked: false };
+
+    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+    function formatRM(n) { return (n < 0 ? '-RM' : 'RM') + Math.abs(Math.round(n)).toLocaleString(); }
+
+    function renderEndFact() {
+      var f = END_FACTS[factIndex];
+      document.getElementById('end-fact-title').textContent = f.title;
+      document.getElementById('end-fact-body').innerHTML = f.body;
+      document.getElementById('end-fact-counter').textContent = 'Fact ' + (factIndex + 1) + ' of ' + END_FACTS.length;
+    }
+
+    function showSimScreen(id) {
+      document.getElementById('sim-intro').classList.remove('active');
+      document.getElementById('sim-decision').classList.remove('active');
+      document.getElementById('sim-ending').classList.remove('active');
+      document.getElementById(id).classList.add('active');
+    }
+
+    function updateSimDashboard() {
+      var cEl = document.getElementById('metric-cash');
+      cEl.textContent = formatRM(simState.cash);
+      cEl.className = 'metric-value ' + (simState.cash < 3000 ? 'crimson' : 'gold');
+      var mEl = document.getElementById('metric-margin');
+      mEl.textContent = simState.margin + '%';
+      mEl.className = 'metric-value ' + (simState.margin >= 25 ? 'green' : (simState.margin < 15 ? 'crimson' : ''));
+      document.getElementById('metric-rating').innerHTML = simState.rating.toFixed(1) + '<span style="color:var(--gold);">★</span>';
+      document.getElementById('metric-survival').textContent = simState.survival + '%';
+      var fill = document.getElementById('survival-fill');
+      fill.style.width = simState.survival + '%';
+      fill.style.background = simState.survival >= 65 ? '#15803D' : (simState.survival >= 40 ? '#D97706' : '#B91C1C');
+    }
+
+    function renderSparkline() {
+      var barsEl = document.getElementById('spark-bars');
+      var labelsEl = document.getElementById('spark-labels');
+      barsEl.innerHTML = '';
+      labelsEl.innerHTML = '';
+      var maxVal = 15000;
+      for (var i = 0; i < simState.history.length; i++) {
+        if (simState.history[i].cash > maxVal) { maxVal = simState.history[i].cash; }
+      }
+      for (var j = 0; j < simState.history.length; j++) {
+        var item = simState.history[j];
+        var pct = clamp((Math.max(0, item.cash) / maxVal) * 100, 6, 100);
+        var cls = item.cash < 5000 ? 'danger' : (item.cash < 10000 ? 'warn' : '');
+        var col = document.createElement('div');
+        col.className = 'spark-col';
+        var bar = document.createElement('div');
+        bar.className = 'spark-bar' + (cls ? ' ' + cls : '');
+        bar.style.height = pct + '%';
+        col.appendChild(bar);
+        barsEl.appendChild(col);
+        var lbl = document.createElement('div');
+        lbl.className = 'spark-lbl';
+        lbl.textContent = item.label;
+        labelsEl.appendChild(lbl);
+      }
+      var last = simState.history[simState.history.length - 1];
+      var latestEl = document.getElementById('spark-latest');
+      latestEl.textContent = last.label + ': ' + formatRM(last.cash);
+      latestEl.style.color = last.cash < 5000 ? 'var(--crimson)' : 'var(--green)';
+    }
+
+    function renderScenario() {
+      var sc = SCENARIOS[simState.idx];
+      simState.locked = false;
+      document.getElementById('sc-day-badge').textContent = 'Day ' + sc.day + ' of 30';
+      document.getElementById('sc-step').textContent = 'Decision ' + (simState.idx + 1) + ' of ' + SCENARIOS.length;
+      document.getElementById('sc-title').textContent = sc.title;
+      document.getElementById('sc-desc').textContent = sc.desc;
+      document.getElementById('reality-panel').classList.remove('open');
+
+      var grid = document.getElementById('choices-grid');
+      grid.innerHTML = '';
+      for (var i = 0; i < sc.choices.length; i++) {
+        (function (choice) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-card';
+          btn.innerHTML = '<div><span class="choice-tag">' + choice.tag + '</span><div class="choice-title">' + choice.title + '</div></div><p class="choice-hint">' + choice.hint + '</p>';
+          btn.addEventListener('click', function () { handleSimChoice(choice, btn); });
+          grid.appendChild(btn);
+        })(sc.choices[i]);
+      }
+      updateSimDashboard();
+      renderSparkline();
+    }
+
+    function makeChip(label, val, unit) {
+      var chip = document.createElement('span');
+      var cls = val > 0 ? 'pos' : (val < 0 ? 'neg' : 'neu');
+      chip.className = 'delta-chip ' + cls;
+      var sign = val > 0 ? '+' : '';
+      chip.textContent = label + ': ' + sign + (unit === 'RM' ? formatRM(val) : (unit === '★' ? val.toFixed(1) + '★' : val + unit));
+      return chip;
+    }
+
+    function handleSimChoice(choice, clickedBtn) {
+      if (simState.locked) { return; }
+      simState.locked = true;
+      var cards = document.querySelectorAll('.choice-card');
+      for (var i = 0; i < cards.length; i++) { cards[i].disabled = true; }
+      clickedBtn.classList.add('chosen');
+
+      simState.cash += choice.cashDelta;
+      simState.margin = clamp(simState.margin + choice.marginDelta, 4, 55);
+      simState.rating = clamp(Math.round((simState.rating + choice.ratingDelta) * 10) / 10, 1.0, 5.0);
+      simState.survival = clamp(simState.survival + choice.survivalDelta, 0, 100);
+      simState.history.push({ label: 'D' + SCENARIOS[simState.idx].day, cash: simState.cash });
+
+      document.getElementById('reality-choice-label').textContent = 'Chosen: ' + choice.title;
+      var row = document.getElementById('delta-row');
+      row.innerHTML = '';
+      row.appendChild(makeChip('Cash', choice.cashDelta, 'RM'));
+      row.appendChild(makeChip('Margin', choice.marginDelta, '%'));
+      row.appendChild(makeChip('Rating', choice.ratingDelta, '★'));
+      row.appendChild(makeChip('Survival', choice.survivalDelta, '%'));
+      document.getElementById('reporter-note').textContent = choice.note;
+      document.getElementById('next-day-btn').textContent = simState.idx === SCENARIOS.length - 1 ? 'Close Books & View Scorecard →' : 'Next Day →';
+      document.getElementById('reality-panel').classList.add('open');
+      updateSimDashboard();
+      renderSparkline();
+    }
+
+    function finishSim() {
+      simState.cash -= FIXED_RENT;
+      updateSimDashboard();
+      var title, sub;
+      if (simState.cash >= 6500 && simState.margin >= 24 && simState.rating >= 4.4 && simState.survival >= 68) {
+        title = 'Franchise-Ready Operator';
+        sub = 'Like Ayam Gepuk Tok Mat’s JV scaling model, you protected unit economics and turned Seksyen 7 traffic into durable profit.';
+      } else if (simState.cash < 1500 || simState.margin < 14 || simState.rating < 3.6) {
+        title = 'Price-War Casualty';
+        sub = 'Between RM10.90 rival promos, 30% platform fees, and RM6,800 in fixed overhead, Seksyen 7 crushed your safety buffer.';
+      } else if ((simState.survival >= 62 || simState.rating >= 4.3) && (simState.cash < 4000 || simState.margin < 18)) {
+        title = 'Viral Burnout';
+        sub = 'Customers loved your sambal, but thin margins left you with a popular shop and a broke owner.';
+      } else {
+        title = 'Margin Survivor';
+        sub = 'You paid RM6,800 in rent, utilities, and base staff—surviving the month, though not quite ready to scale yet.';
+      }
+      document.getElementById('end-archetype').textContent = title;
+      document.getElementById('end-archetype-sub').textContent = sub;
+      document.getElementById('end-cash').textContent = formatRM(simState.cash);
+      document.getElementById('end-margin').textContent = simState.margin + '%';
+      document.getElementById('end-rating').innerHTML = simState.rating.toFixed(1) + '<span style="color:var(--gold);">★</span>';
+      document.getElementById('end-survival').textContent = simState.survival + '%';
+      renderEndFact();
+      factIndex = (factIndex + 1) % END_FACTS.length;
+      showSimScreen('sim-ending');
+    }
+
+    function startSim() {
+      simState = { idx: 0, cash: 12000, margin: 24, rating: 4.3, survival: 55, history: [{ label: 'Start', cash: 12000 }], locked: false };
+      document.getElementById('dashboard-bar').classList.add('visible');
+      renderScenario();
+      showSimScreen('sim-decision');
+    }
+
+    // =================================================================
+    // PAGE 3: UNIT ECONOMICS CALCULATOR
+    // =================================================================
+    var CALC_ITEMS = [
+      { id: 'base', name: 'Set A (Chicken + Rice + Sambal)', dine: 12.90, deliv: 17.15, cogs: 4.80, req: true },
+      { id: 'kobis', name: 'Kobis Goreng (Add-On)', dine: 1.50, deliv: 2.20, cogs: 0.40 },
+      { id: 'tempe', name: 'Tempe & Tauhu', dine: 2.50, deliv: 3.90, cogs: 0.75 },
+      { id: 'pedal', name: 'Pedal / Hati Ayam', dine: 2.80, deliv: 4.20, cogs: 0.85 },
+      { id: 'gajus', name: 'Extra Kuah Gajus', dine: 1.50, deliv: 2.20, cogs: 0.35 },
+      { id: 'drink', name: 'Teh O Ais (Free Refill)', dine: 2.80, deliv: 3.90, cogs: 0.55 }
+    ];
+    var calcMode = 'dine';
+    var selectedCalc = { base: true, kobis: false, tempe: false, pedal: false, gajus: false, drink: false };
+
+    function setCalcMode(m) {
+      calcMode = m;
+      document.getElementById('btn-dine').classList.toggle('active', m === 'dine');
+      document.getElementById('btn-deliv').classList.toggle('active', m === 'deliv');
+      renderCalc();
+    }
+
+    function renderCalc() {
+      var grid = document.getElementById('ing-grid');
+      grid.innerHTML = '';
+      var price = 0, cogs = 0, receipt = '';
+
+      for (var i = 0; i < CALC_ITEMS.length; i++) {
+        (function (it) {
+          var isOn = !!selectedCalc[it.id];
+          var p = calcMode === 'dine' ? it.dine : it.deliv;
+          if (isOn) {
+            price += p;
+            cogs += it.cogs;
+            receipt += '<div class="r-row"><span>' + it.name + '</span><span>RM' + p.toFixed(2) + '</span></div>';
+          }
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ing-card' + (isOn ? ' selected' : '');
+          b.innerHTML = '<div><div style="font-weight:800;font-size:13.5px;">' + it.name + '</div><div class="font-mono" style="font-size:10px;color:var(--ink-soft);">COGS: RM' + it.cogs.toFixed(2) + '</div></div><div class="font-mono" style="font-weight:800;color:var(--crimson);">RM' + p.toFixed(2) + '</div>';
+          b.onclick = function () {
+            if (it.req) { return; }
+            selectedCalc[it.id] = !selectedCalc[it.id];
+            renderCalc();
+          };
+          grid.appendChild(b);
+        })(CALC_ITEMS[i]);
+      }
+
+      var overhead = price * 0.16;
+      var comm = calcMode === 'deliv' ? price * 0.30 : 0;
+      var net = price - cogs - overhead - comm;
+      var netPct = price > 0 ? Math.round((net / price) * 100) : 0;
+
+      document.getElementById('calc-price').textContent = 'RM' + price.toFixed(2);
+      document.getElementById('bar-cogs').style.width = (cogs / price * 100).toFixed(1) + '%';
+      document.getElementById('bar-overhead').style.width = (overhead / price * 100).toFixed(1) + '%';
+      document.getElementById('bar-comm').style.width = (comm / price * 100).toFixed(1) + '%';
+      document.getElementById('bar-net').style.width = Math.max(0, net / price * 100).toFixed(1) + '%';
+
+      receipt += '<div style="border-top:1px dashed var(--ink);margin:6px 0;"></div>';
+      receipt += '<div class="r-row"><span>Est. Food Cost (COGS)</span><span>-RM' + cogs.toFixed(2) + '</span></div>';
+      receipt += '<div class="r-row"><span>Labor &amp; Overhead (16%)</span><span>-RM' + overhead.toFixed(2) + '</span></div>';
+      if (calcMode === 'deliv') {
+        receipt += '<div class="r-row" style="color:var(--crimson);"><span>Platform Fee (30%)</span><span>-RM' + comm.toFixed(2) + '</span></div>';
+      }
+      receipt += '<div class="r-row" style="font-weight:800;font-size:14px;color:' + (net >= 0 ? 'var(--green)' : 'var(--crimson)') + ';border-top:2px dashed var(--ink);padding-top:6px;margin-top:4px;"><span>NET PROFIT (' + netPct + '%)</span><span>RM' + net.toFixed(2) + '</span></div>';
+      document.getElementById('calc-receipt').innerHTML = receipt;
+
+      document.getElementById('calc-takeaway').textContent = calcMode === 'deliv'
+        ? 'Even with delivery menu markups, the 30% app commission compresses your net margin compared to a walk-in table.'
+        : 'Add-ons like Kobis Goreng and Teh O Ais have low ingredient costs—lifting your net ringgit profit per plate with minimal extra labor.';
+    }
+
+    // =================================================================
+    // PAGE 4: COMPETITOR TABLE
+    // =================================================================
+    var COMPETITORS = [
+      { name: 'Ayam Gepuk Tok Mat', price: 'RM10.90–RM15.90', hook: '#XpodehXghaso branding, 45 JV branches, strong CSR', crowd: 'Students & Families', cat: 'brand' },
+      { name: 'Pak Raden', price: 'RM12.90', hook: 'Aggressive value pricing & hearty rice portions', crowd: 'Budget UiTM Students', cat: 'value' },
+      { name: 'Super Ngetopp', price: 'RM17.15', hook: 'Oversized portions & bold spice challenge feel', crowd: 'Big Spenders & Groups', cat: 'portion' },
+      { name: 'Top Global', price: 'RM13.50–RM16.00', hook: 'Crowd-pleaser sambal & fast table turnover', crowd: 'Repeat Lunch Crowd', cat: 'brand' },
+      { name: 'Kapten Ayam Gepuk', price: 'RM12.90–RM15.50', hook: 'Accessible spice tiers & student-friendly combos', crowd: 'Hostel & Walk-Ins', cat: 'value' }
+    ];
+
+    function filterComps(cat) {
+      var pills = document.querySelectorAll('.filter-pill');
+      for (var i = 0; i < pills.length; i++) {
+        pills[i].classList.toggle('active', pills[i].getAttribute('data-filter') === cat);
+      }
+      var tbody = document.getElementById('comp-tbody');
+      var html = '';
+      for (var j = 0; j < COMPETITORS.length; j++) {
+        var c = COMPETITORS[j];
+        if (cat !== 'all' && c.cat !== cat) { continue; }
+        html += '<tr><td><strong>' + c.name + '</strong></td><td class="font-mono">' + c.price + '</td><td>' + c.hook + '</td><td>' + c.crowd + '</td></tr>';
+      }
+      tbody.innerHTML = html;
+    }
+
+    // INIT
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('start-sim-btn').addEventListener('click', startSim);
+      document.getElementById('play-again-btn').addEventListener('click', startSim);
+      document.getElementById('next-fact-btn').addEventListener('click', function () {
+        renderEndFact();
+        factIndex = (factIndex + 1) % END_FACTS.length;
+      });
+      document.getElementById('next-day-btn').addEventListener('click', function () {
+        if (simState.idx < SCENARIOS.length - 1) {
+          simState.idx += 1;
+          renderScenario();
+        } else {
+          finishSim();
+        }
+      });
+      renderCalc();
+      filterComps('all');
+    });
+  </script>
+</body>
+</html>
